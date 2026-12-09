@@ -1,0 +1,18 @@
+# Render "Blueprint": the API's hosting settings, kept in the repo.
+# Render reads this when you choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: todo-api
+    runtime: node
+    rootDir: server              # the Express app lives in server/
+    region: frankfurt            # same region as the Neon database = faster queries
+    plan: free
+    buildCommand: npm ci         # install exactly what package-lock.json lists
+    startCommand: npm start      # runs `node index.js`
+    healthCheckPath: /api/health # doesn't touch the database (see index.js)
+    envVars:
+      # sync: false = Render asks you for the value; it is never stored in Git.
+      - key: DATABASE_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false

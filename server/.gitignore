@@ -1,0 +1,5 @@
+# Secrets: .env holds the database password. Never commit it.
+.env
+.env.*
+!.env.example
+node_modules
