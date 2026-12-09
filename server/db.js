@@ -12,7 +12,10 @@ dotenv.config({
 
 if (!process.env.DATABASE_URL) {
   // Fail fast with a clear message instead of a confusing connection error later.
-  throw new Error('DATABASE_URL is missing. Add it to server/.env')
+  throw new Error(
+    'DATABASE_URL is missing. Locally, add it to server/.env. ' +
+      "On a host like Render, add it in the service's Environment settings.",
+  )
 }
 
 // A Pool keeps a few database connections open and reuses them.
